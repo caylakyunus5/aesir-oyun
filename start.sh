@@ -7,8 +7,8 @@ cd /app/mc
 if [ ! -f server.properties ]; then cp /app/server.properties .; fi
 if [ ! -f eula.txt ]; then echo "eula=true" > eula.txt; fi
 
-echo "[start] Paper açılıyor (bellek: ${MEM:-280M})"
-java -Xms128M -Xmx"${MEM:-280M}" -XX:+UseSerialGC -XX:MaxMetaspaceSize=96M \
+echo "[start] Paper açılıyor (bellek: ${MEM:-320M})"
+java -Xms128M -Xmx"${MEM:-320M}" -XX:+UseSerialGC -XX:MaxMetaspaceSize=96M \
      -XX:+ExitOnOutOfMemoryError -jar paper.jar nogui > /app/mc/mc.log 2>&1 &
 MC_PID=$!
 
