@@ -47,7 +47,8 @@ function cerezOku(req) {
   return m ? m[1] : null;
 }
 function oturum(req) {
-  const ham = cerezOku(req);
+  const yetki = String(req.headers.authorization || '');
+  const ham = yetki.startsWith('Bearer ') ? yetki.slice(7).trim() : cerezOku(req);
   if (!ham) return null;
   const [sid, imza] = ham.split('.');
   if (!sid || imza !== imzala(sid)) return null;
@@ -167,7 +168,8 @@ const sunucu = http.createServer(async (req, res) => {
           return json(res, 400, { hata: 'Kullanıcı adı 3-16 karakter olmalı (harf, rakam, _)' });
         }
         const { sid, bitis } = sidOlustur(ad);
-        return json(res, 200, { ad, bitis }, {
+        const token = `${sid}.${imzala(sid)}`;   // çerez çalışmayan ortamlar için (Surge → bulut)
+        return json(res, 200, { ad, bitis, token }, {
           // farklı alan adından (Surge) da çalışsın: SameSite=None + Secure
           'Set-Cookie': `aesir_oturum=${sid}.${imzala(sid)}; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=43200`
         });
