@@ -4,7 +4,7 @@ FROM eclipse-temurin:21-jre
 ENV DEBIAN_FRONTEND=noninteractive \
     MC_DIR=/app/mc \
     SURUM=1.21.11 \
-    MEM=320M
+    MEM=210M
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends curl ca-certificates python3 nodejs npm tini \
